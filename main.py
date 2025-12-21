@@ -1,6 +1,7 @@
 import pygame
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT
 from logger import log_state
+from player import *
 VERSION = pygame.version.ver
 
 
@@ -11,12 +12,16 @@ def main():
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     time = pygame.time.Clock()
     dt = 0
+    y = SCREEN_HEIGHT / 2  # Delete later
+    x = SCREEN_WIDTH / 2  # Delete late
+    player = Player(x, y, PLAYER_RADIUS)
     while True:
         log_state()
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
         screen.fill("black")
+        player.draw(screen)
         pygame.display.flip()
         delta_time = time.tick(60)
         dt = delta_time / 1000
