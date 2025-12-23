@@ -14,6 +14,9 @@ def main():
     dt = 0
     y = SCREEN_HEIGHT / 2  # Delete later
     x = SCREEN_WIDTH / 2  # Delete late
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    Player.containers = (updatable, drawable)
     player = Player(x, y, PLAYER_RADIUS)
     while True:
         log_state()
@@ -21,8 +24,10 @@ def main():
             if event.type == pygame.QUIT:
                 return
         screen.fill("black")
-        player.update(dt)
-        player.draw(screen)
+        updatable.update(dt)
+        for drawables in drawable:
+            drawables.draw(screen)
+
         pygame.display.flip()
         delta_time = time.tick(60)
         dt = delta_time / 1000
