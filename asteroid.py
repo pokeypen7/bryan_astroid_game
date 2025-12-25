@@ -4,21 +4,14 @@ from constants import LINE_WIDTH
 
 class Asteroid(CircleShape):
     def __init__(self, x, y, radius):
-        self.x = x
-        self.y = y
-        self.radius = radius
+        super().__init__(x, y, radius)
+        self.position = pygame.Vector2(x, y)
 
-    def draw(self,
-             screen: object,
-             position: tuple,  # ?
-             radius: int,
-             width=LINE_WIDTH,
-             color="white"
-             ):
-        position = pygame.Vector2(self.x, self.y)
-        pygame.draw.circle(screen, position,
-                           radius, width, color)
+    def draw(self, screen):
+
+        color = "white"
+        pygame.draw.circle(screen, color, self.position,
+                           self.radius, LINE_WIDTH)
 
     def update(self, dt):
-        self.x += super().velocity * dt
-        self.y += super().velocity * dt
+        self.position += self.velocity * dt
