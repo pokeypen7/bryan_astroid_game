@@ -53,7 +53,7 @@ def main():
 
         for drawables in drawable:
             drawables.draw(screen)
-        print(f"player.x = {player.position[0]}\nplayer.y = {player.position[1]}")
+        # print(f"player.x = {player.position[0]}\nplayer.y = {player.position[1]}")
 
         pygame.display.flip()
         delta_time = time.tick(60)
